@@ -1,0 +1,27 @@
+import random
+import string
+
+print("=== Password Generator ===")
+
+# Get password length from user
+while True:
+    length_input = input("Enter password length (minimum 6): ")
+
+    if length_input.isdigit():
+        length = int(length_input)
+        if length >= 6:
+            break
+        else:
+            print("Password length should be at least 6.")
+    else:
+        print("Please enter a valid number.")
+
+# Character set for password
+characters = string.ascii_letters + string.digits + string.punctuation
+
+# Generate password
+password = ""
+for _ in range(length):
+    password += random.choice(characters)
+
+print("\nGenerated Password:", password)
